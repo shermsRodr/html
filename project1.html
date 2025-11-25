@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>FoC — NOT Gate</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- vibe fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Amatic+SC&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #0a0a0a url('bgtexture.png') no-repeat center center fixed;
+        background-size: cover;
+        font-family: 'Amatic SC', cursive;
+        color: #fff;
+        text-shadow: 0 0 6px black;
+    }
+
+    h2 {
+        font-family: 'Chewy', cursive;
+        font-size: 50px;
+        text-align: center;
+        margin-top: 40px;
+        color: #ffffff;
+        text-shadow: 0px 0px 10px #a800ff, 0 0 20px #a800ff;
+    }
+
+    /* main container */
+    .card {
+        width: 90%;
+        max-width: 900px;
+        margin: 40px auto;
+        background: rgba(20, 20, 20, 0.85);
+        border-radius: 20px;
+        padding: 40px;
+        border: 2px solid #a800ff;
+        box-shadow: 0 0 25px rgba(168, 0, 255, 0.5);
+    }
+
+    .row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .column {
+        flex: 1;
+        min-width: 250px;
+        background: rgba(34, 0, 58, 0.7);
+        border-radius: 15px;
+        padding: 20px;
+        border: 1px solid #5f00a7;
+        text-align: center;
+        box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.1);
+    }
+
+    .column h3 {
+        font-family: 'Chewy';
+        font-size: 35px;
+        margin-bottom: 10px;
+        color: #fff;
+        text-shadow: 0 0 8px #a800ff;
+    }
+
+    /* images */
+    #belizeImage {
+        width: 350px;
+        height: auto;
+        margin-top: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(168, 0, 255, 0.6);
+    }
+
+    /* styled buttons */
+    button {
+        width: 120px;
+        height: 45px;
+        margin: 10px;
+        border: none;
+        border-radius: 12px;
+        font-size: 22px;
+        font-family: 'Chewy';
+        cursor: pointer;
+        color: white;
+        background: #7000c9;
+        box-shadow: 0 0 10px #a800ff;
+        transition: 0.2s ease;
+    }
+
+    button:hover {
+        transform: scale(1.08);
+        background: #9b00ff;
+        box-shadow: 0 0 20px #d300ff;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>Project 1: NOT Gate</h2>
+
+<div class="card">
+    <div class="row">
+
+        <!-- INPUT COLUMN -->
+        <div class="column">
+            <h3>Input</h3>
+            <button onclick="document.getElementById('belizeImage').src='noton2.png'">ON</button>
+            <br>
+            <button onclick="document.getElementById('belizeImage').src='notoff2.png'">OFF</button>
+        </div>
+
+        <!-- OUTPUT COLUMN -->
+        <div class="column">
+            <h3>Output</h3>
+            <img id="belizeImage" src="noton2.png" alt="NOT Output">
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

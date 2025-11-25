@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Final Project — AND Logic Gate</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- fonts for your vibe -->
+    <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Amatic+SC&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #0a0a0a url('bgtexture.png') no-repeat center center fixed;
+        background-size: cover;
+        font-family: 'Amatic SC', cursive;
+        color: #fff;
+        text-shadow: 0 0 6px black;
+    }
+
+    h2 {
+        font-family: 'Chewy', cursive;
+        font-size: 55px;
+        text-align: center;
+        margin-top: 40px;
+        color: #ffffff;
+        text-shadow: 0px 0px 10px #a800ff, 0 0 20px #a800ff;
+    }
+
+    p {
+        text-align: center;
+        font-size: 28px;
+        margin-top: -10px;
+    }
+
+    /* card container */
+    .card {
+        width: 90%;
+        max-width: 900px;
+        margin: 40px auto;
+        background: rgba(20, 20, 20, 0.85);
+        border-radius: 20px;
+        padding: 40px;
+        border: 2px solid #a800ff;
+        box-shadow: 0 0 25px rgba(168, 0, 255, 0.5);
+        text-align: center;
+    }
+
+    /* neon buttons */
+    button {
+        width: 150px;
+        height: 45px;
+        margin: 10px;
+        border: none;
+        border-radius: 12px;
+        font-size: 24px;
+        font-family: 'Chewy';
+        cursor: pointer;
+        color: white;
+        background: #7000c9;
+        box-shadow: 0 0 10px #a800ff;
+        transition: 0.2s ease;
+    }
+
+    button:hover {
+        transform: scale(1.08);
+        background: #9b00ff;
+        box-shadow: 0 0 20px #d300ff;
+    }
+
+    /* image */
+    img {
+        width: 350px;
+        height: auto;
+        margin-top: 25px;
+        border-radius: 12px;
+        box-shadow: 0 0 15px rgba(168, 0, 255, 0.6);
+    }
+</style>
+</head>
+
+<body>
+
+<h2>Final Project<br>AND Logic Gate</h2>
+<p>This is an animation of an AND Logic Gate</p>
+
+<div class="card">
+
+    <button onclick="document.getElementById('myImage').src='and2off.png'">0 AND 0</button>
+    <button onclick="document.getElementById('myImage').src='andoffon.png'">0 AND 1</button>
+    <button onclick="document.getElementById('myImage').src='andonoff.png'">1 AND 0</button>
+    <button onclick="document.getElementById('myImage').src='and2on.png'">1 AND 1</button>
+
+    <br>
+
+    <img id="myImage" src="and2off.png">
+
+</div>
+
+</body>
+</html>

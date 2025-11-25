@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Project 4 — Binary to Hexadecimal</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Amatic+SC&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #4a009c;
+        font-family: 'Amatic SC', cursive;
+        color: white;
+        text-shadow: 0 0 6px black;
+    }
+
+    h2 {
+        font-family: 'Chewy', cursive;
+        font-size: 48px;
+        text-align: center;
+        color: #fff;
+        margin-top: 40px;
+        text-shadow: 0 0 12px #ff79ff, 0 0 25px #7a00d8;
+    }
+
+    .card {
+        width: 90%;
+        max-width: 900px;
+        margin: 40px auto;
+        background: rgba(0,0,0,0.45);
+        padding: 40px;
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        border: 2px solid #d560ff;
+        box-shadow: 0 0 20px rgba(255, 98, 255, 0.5);
+    }
+
+    img {
+        width: 300px;
+        float: left;
+        margin-right: 40px;
+        margin-bottom: 30px;
+        border-radius: 12px;
+        box-shadow: 0 0 15px #d560ff;
+    }
+
+    p {
+        font-size: 26px;
+    }
+
+    input {
+        width: 200px;
+        height: 40px;
+        font-size: 22px;
+        font-family: 'Chewy';
+        padding-left: 10px;
+        border-radius: 10px;
+        border: 2px solid #d97aff;
+        outline: none;
+        background: #250040;
+        color: #fff;
+        box-shadow: 0 0 12px #b24cff;
+        margin-bottom: 20px;
+    }
+
+    button {
+        width: 140px;
+        height: 45px;
+        font-family: 'Chewy';
+        font-size: 24px;
+        border: none;
+        border-radius: 12px;
+        background: #a800ff;
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 0 15px #e27aff;
+        transition: 0.2s ease;
+    }
+
+    button:hover {
+        transform: scale(1.08);
+        background: #cf61ff;
+        box-shadow: 0 0 25px #ff98ff;
+    }
+
+    #demo {
+        font-size: 32px;
+        margin-top: 15px;
+        font-weight: bold;
+        color: #ffb7ff;
+        text-shadow: 0 0 10px #ff79ff;
+    }
+
+    .clearfix {
+        clear: both;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>Project 4: Binary to Hexadecimal</h2>
+
+<div class="card">
+    <img src="bintohex.jpg" alt="Binary to hex diagram">
+
+    <p><strong>Enter any 4-digit binary number:</strong></p>
+
+    <input type="number" id="inputBin">
+
+    <br>
+
+    <button onclick="binToHex()">Convert</button>
+
+    <p>Hexadecimal Value:</p>
+    <p id="demo"></p>
+
+    <div class="clearfix"></div>
+</div>
+
+<script>
+function binToHex() {
+    var x = document.getElementById("inputBin").value;
+
+    if (x.length !== 4 || /[^01]/.test(x)) {
+        document.getElementById("demo").innerHTML = "Invalid (must be 4 binary digits)";
+        return;
+    }
+
+    var hexOut = parseInt(x, 2).toString(16).toUpperCase();
+    document.getElementById("demo").innerHTML = hexOut;
+}
+</script>
+
+</body>
+</html>

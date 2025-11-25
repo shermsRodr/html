@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Fundamentals of Computing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Amatic+SC&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #ffffff;
+            --muted: #7b7b7b;
+            --bg: #6f4270;
+            --card: #ffffff;
+            --gap: 28px;
+            font-family: 'Amatic SC', cursive;
+        }
+
+      /* floating corner buttons */
+.corner-buttons {
+    position: fixed;
+    bottom: 20px;
+    z-index: 20;
+    pointer-events: none; /* allows only images to be clickable */
+}
+
+.corner-buttons.left {
+    left: 20px;
+}
+
+.corner-buttons.right {
+    right: 20px;
+}
+
+.corner-buttons img {
+    width: 160px;   /* adjust size */
+    height: auto;
+    margin-bottom: 20px;
+    pointer-events: auto;
+    cursor: pointer;
+
+    animation: btnFloat 3s ease-in-out infinite;
+    transition: transform 0.2s ease;
+}
+
+/* hover */
+.corner-buttons img:hover {
+    transform: scale(1.08);
+}
+
+/* floating animation */
+@keyframes btnFloat {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0); }
+}
+
+        
+
+        .bb-btn {
+            width: 140px;
+            height: auto;
+            pointer-events: auto;
+            cursor: pointer;
+            animation: btnFloat 3s ease-in-out infinite;
+            transition: transform 0.2s ease;
+        }
+
+        .bb-btn:hover {
+            transform: scale(1.08);
+        }
+
+        @keyframes btnFloat {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0); }
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: 'Amatic SC', cursive;
+            color: #f7f7ff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            filter: brightness(0.5);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 0;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("stars.gif") repeat;
+            background-size: cover;
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 28px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 14px;
+            padding: 36px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: var(--gap);
+            align-items: start;
+        }
+
+        .intro h1 {
+            font-size: 42px;
+            margin: 6px 0 12px;
+            line-height: 1.05;
+            font-family: 'Chewy', cursive;
+            color: #ffffff;
+            text-shadow: 0 0 10px #9c3941, 0 0 20px #000000;
+        }
+
+        .intro p {
+            color: #e5e5f1;
+            line-height: 1.6;
+            margin: 0;
+            max-width: 300px;
+            font-size: 20px;
+            text-shadow: 0 0 6px rgba(0, 0, 0, 0.7);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 22px;
+            padding-left: 16px;
+        }
+
+        .feature {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            padding: 8px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            transition: 0.3s ease;
+        }
+
+        .feature:first-child {
+            border-top: 0;
+        }
+
+        .feature:hover {
+            transform: scale(1.02);
+            text-shadow: 0 0 10px #f18b99;
+        }
+
+        .icon {
+            min-width: 56px;
+            height: 56px;
+            border-radius: 6px;
+            background: linear-gradient(180deg, #6b0505 0%, #000000 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+
+        .icon svg {
+            width: 28px;
+            height: 28px;
+            opacity: 0.95;
+        }
+
+        .f-content {
+            flex: 1;
+        }
+
+        .f-title {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .f-title h3 {
+            font-size: 16px;
+            letter-spacing: 1px;
+            margin: 0;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 0 0 8px #f18b90;
+        }
+
+        .f-title a {
+            color: #631818;
+            text-decoration: none;
+            transition: 0.2s;
+            text-shadow: 0 0 8px #000000;
+        }
+
+        .f-title a:hover {
+            color: var(--accent);
+        }
+
+        .f-line {
+            height: 3px;
+            background: var(--accent);
+            flex: 1;
+            border-radius: 2px;
+        }
+
+        .f-desc {
+            margin-top: 10px;
+            color: #e5e5f1;
+            font-size: 15px;
+            line-height: 1.55;
+            text-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+        }
+
+        @media (max-width:900px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .intro {
+                order: 2;
+            }
+
+            .features {
+                order: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+   <div class="corner-buttons left">
+    <a href="resume.html"><img src="resumebutton.png"></a>
+    <a href="https://shermsrodr.github.io/map/map.html"><img src="mapbutton.png"></a>
+</div>
+
+<div class="corner-buttons right">
+    <a href="https://shermsrodr.github.io/bmicalc/"><img src="bmibutton.png"></a>
+    <a href="https://shermsrodr.github.io/Programs/"><img src="programbutton.png"></a>
+</div>
+
+
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="ru.mp4" type="video/mp4">
+    </video>
+
+    <div class="overlay"></div>
+    <div class="stars"></div>
+
+    <div class="page">
+        <div class="card">
+            <div class="layout">
+                <div class="intro">
+                    <h1>About me!</h1>
+                    <p>My name is Shermie Roddriguez! I graduated from Sacred Heart College and I'm currently 
+                        trying to pursue a bachelors in I.T! I'm an artist and enjoy reading in my spare time!
+                    </p>
+                    <img src="me.jpg" alt="me" width="340" height="360">
+                </div>
+
+                <div class="features" aria-label="Services">
+                    <!-- all feature cards unchanged -->
+                    <!-- (your links and icons stay exactly the same) -->
+                    <!-- I didn’t modify any internal content -->
+                    
+                    <div class="feature">
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="18" height="18" rx="2" stroke="white" stroke-width="1.6" />
+                                <path d="M7 12h10M7 8h10" stroke="white" stroke-width="1.6" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div class="f-content">
+                            <div class="f-title">
+                                <h3><a href="index.html">Course</a></h3>
+                                <div class="f-line"></div>
+                            </div>
+                            <div class="f-desc">CLICK TO GO TO COURSE</div>
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="18" height="18" rx="2" stroke="white" stroke-width="1.6" />
+                                <circle cx="12" cy="11" r="2" stroke="white" stroke-width="1.6" />
+                                <path d="M8 16s1-2 4-2 4 2 4 2" stroke="white" stroke-width="1.6"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div class="f-content">
+                            <div class="f-title">
+                                <h3><a href="finalproject.html">Project</a></h3>
+                                <div class="f-line"></div>
+                            </div>
+                            <div class="f-desc">CLICK TO GO TO PROJECT</div>
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="18" height="18" rx="2" stroke="white" stroke-width="1.6" />
+                                <path d="M7 8h10M7 12h10M7 16h6" stroke="white" stroke-width="1.6"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div class="f-content">
+                            <div class="f-title">
+                                <h3><a href="concept.html">Concept</a></h3>
+                                <div class="f-line"></div>
+                            </div>
+                            <div class="f-desc">CLICK TO GO TO CONCEPT</div>
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="18" height="18" rx="2" stroke="white" stroke-width="1.6" />
+                                <path d="M8 12h8M8 8h8" stroke="white" stroke-width="1.6" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div class="f-content">
+                            <div class="f-title">
+                                <h3><a href="database.html">Database</a></h3>
+                                <div class="f-line"></div>
+                            </div>
+                            <div class="f-desc">CLICK TO GO TO DATABASE</div>
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="18" height="18" rx="2" stroke="white" stroke-width="1.6" />
+                                <path d="M8 16l3-6 3 6" stroke="white" stroke-width="1.6" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="f-content">
+                            <div class="f-title">
+                                <h3><a href="documentation.html">Documentation</a></h3>
+                                <div class="f-line"></div>
+                            </div>
+                            <div class="f-desc">CLICK TO GO TO DOCUMENTATION</div>
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="18" height="18" rx="2" stroke="white" stroke-width="1.6" />
+                                <path d="M7 12h10M12 7v10" stroke="white" stroke-width="1.6" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div class="f-content">
+                            <div class="f-title">
+                                <h3><a href="devteam.html">Dev Team</a></h3>
+                                <div class="f-line"></div>
+                            </div>
+                            <div class="f-desc">YOU ARE HERE</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
